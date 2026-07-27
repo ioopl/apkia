@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>Bluetooth Low Energy (BLE) Development Services - Apkia</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .app-showcase-box {
+        border: 1px dashed var(--separator);
+        background-color: var(--tertiary-system-background);
+        border-radius: var(--radius-lg);
+        padding: 24px;
+        margin-top: 24px;
+        text-align: center;
+      }
+      .app-icon-placeholder {
+        width: 80px;
+        height: 80px;
+        border-radius: 18px;
+        background: linear-gradient(135deg, var(--ios-teal), var(--ios-blue));
+        margin: 0 auto 16px;
+        box-shadow: var(--card-shadow);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-weight: 800;
+        font-size: 24px;
+      }
+      .store-badge-placeholder {
+        display: inline-block;
+        border: 2px dashed var(--separator);
+        padding: 10px 24px;
+        border-radius: 8px;
+        margin-top: 16px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--secondary-label);
+        text-decoration: none;
+        transition: background-color 0.15s ease;
+      }
+      .store-badge-placeholder:hover {
+        background-color: var(--secondary-system-background);
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <main id="main">
+      <div class="container">
+        <!-- Nav Bar -->
+        <nav class="nav-bar">
+          <a href="index.html" class="nav-back">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+            <span>Back</span>
+          </a>
+        </nav>
+
+        <!-- Header Section -->
+        <header class="header-section">
+          <h1
+            class="broadcast-gradient"
+            style="
+              background: linear-gradient(
+                135deg,
+                var(--ios-teal),
+                var(--ios-blue)
+              );
+              -webkit-background-clip: text;
+              -webkit-text-fill-color: transparent;
+            "
+          >
+            Bluetooth Low Energy (BLE)
+          </h1>
+          <p class="header-subtitle">
+            Expert CoreBluetooth integration and connected peripheral
+            development for iOS.
+          </p>
+        </header>
+
+        <!-- Details Section -->
+        <section class="detail-section" aria-labelledby="ble-intro-title">
+          <h2 id="ble-intro-title">iOS Bluetooth Low Energy</h2>
+          <p>
+            We design and build ultra-reliable, high-throughput BLE pipelines
+            utilizing iOS CoreBluetooth. Our implementations ensure stable data
+            transfers, background connection maintenance, and low battery
+            consumption.
+          </p>
+
+          <div class="grid-two-columns">
+            <div class="grid-card">
+              <h3>Central & Peripheral Roles</h3>
+              <ul>
+                <li>Configuring iOS apps as BLE Central controllers</li>
+                <li>
+                  Implementing Peripheral mock modes for diagnostic testing
+                </li>
+                <li>
+                  Handling MTU size negotiation for high-throughput transfers
+                </li>
+              </ul>
+            </div>
+            <div class="grid-card">
+              <h3>Reliable Transmission</h3>
+              <ul>
+                <li>Automatic re-connection and packet retries</li>
+                <li>Background state restoration and BLE waking</li>
+                <li>Encrypted characteristic read/write handshakes</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- JamatApp Showcase Placeholder -->
+        <section class="detail-section" aria-labelledby="showcase-title">
+          <h2 id="showcase-title">Featured Project: JamatApp</h2>
+          <p>
+            An example of our BLE integration capability. JamatApp connects
+            seamlessly to hardware peripherals to synchronise settings, fetch
+            telemetry, and perform over-the-air (OTA) updates.
+          </p>
+
+          <div class="app-showcase-box">
+            <div class="app-icon-placeholder">JA</div>
+            <h3>JamatApp</h3>
+            <p
+              style="
+                font-size: 14px;
+                max-width: 480px;
+                margin: 0 auto var(--separator);
+              "
+            >
+              [Developer Note: Place JamatApp screenshot here. Highlight BLE
+              connection status, real-time peripheral data dashboards, or
+              historical sync graphs.]
+            </p>
+
+            <a
+              href="https://apps.apple.com/gb/app/jamatapp/id6753591425"
+              class="store-badge-placeholder"
+              target="_blank"
+            >
+              https://apps.apple.com/gb/app/jamatapp/id6753591425 JamatApp
+            </a>
+          </div>
+        </section>
+
+        <!-- Contact Footer Page -->
+        <section class="detail-section" style="text-align: center">
+          <p>
+            Need custom iOS BLE peripheral software or connection pipelines?
+          </p>
+          <a
+            href="index.html#contact"
+            class="link-highlight"
+            style="font-size: 17px; font-weight: 600"
+            >Get in Touch</a
+          >
+        </section>
+
+        <!-- Footer -->
+        <footer>
+          <p>&copy; 2025 Apkia Ltd. All rights reserved.</p>
+        </footer>
+      </div>
+    </main>
+  </body>
+</html>

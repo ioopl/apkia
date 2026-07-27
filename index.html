@@ -1,324 +1,644 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta http-equiv="X-UA-Compatible" content="ie=edge">
-  <title>Apkia - Making iOS Apps Accessibility Compliant</title>
-  <meta name="description" content="Apkia is an iOS Apps Accessibility QA and Development Company based in Hatfield, UK. We specialise in iOS Accessibility Audits, Development and QA solutions for iOS and Android Mobile Apps">
-  <meta name="keywords" content="WCAG, Accessibility, WCAG AA, WCAG 2.2, EAA, iOS, Apple, Mobile Apps, Swift">
-  <meta name="author" content="">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-  <link rel="manifest" href="/site.webmanifest">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>
+      Apkia - iOS Accessibility QA and Mobile Apps Development Company
+    </title>
+    <meta
+      name="description"
+      content="Apkia is an iOS, Smart Glasses Apps Development and Accessibility QA Services provider. We specialise in iOS Accessibility Audits, Mobile App Development for iOS Mobile Apps, Bluetooth Low Energy Apps, Rokid, Even Realities and Memo Notes Smart Glasses Apps. Offices in Hatfield and Croydon, UK."
+    />
+    <meta
+      name="keywords"
+      content="WCAG, Accessibility, WCAG AA, WCAG 2.2, EAA, iOS, Apple, Mobile Apps, Swift, SwiftUI, ReplayKit, Smart Glasses, Even Realities G2/R1, Rokid, Memo Notes, Bluetooth Low Energy, BLE, Apple Vision Pro Development"
+    />
+    
+    <meta name="author" content="">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
 
-  <style>
-    :root{
-      --green-900:#0b4a3a;
-      --green-800:#0f5e4a;
-      --green-700:#12725a;
-      --green-600:#178d6f;
-      --green-500:#1faa86; /* primary */
-      --green-100:#e6f7f1;
-      --green-50:#f3fbf8;
-      --ink-900:#0f172a;
-      --ink-700:#334155;
-      --ink-500:#4b5563;
-      --ink-300:#94a3b8;
-      --white:#ffffff;
-      --focus:#0ea5e9;
-      --radius-xl:22px;
-      --radius-lg:16px;
-      --radius-md:12px;
-      --shadow-1:0 10px 30px rgba(23,141,111,.15);
-      --shadow-2:0 6px 18px rgba(15,94,74,.12);
-      --maxw:1120px;
-    }
-    html{scroll-behavior:smooth}
-    *{box-sizing:border-box}
-    body{
-      margin:0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
-      line-height:1.7;
-      color:var(--ink-900);
-      background:linear-gradient(180deg,var(--green-50),#fff 40%);
-      -webkit-font-smoothing:antialiased;
-      text-rendering:optimizeLegibility;
-    }
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    /* Skip link */
-    .skip-link{
-      position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;
-    }
-    .skip-link:focus{
-      position:fixed;left:16px;top:16px;width:auto;height:auto;padding:.6rem 1rem;
-      background:var(--ink-900);color:#fff;border-radius:10px;z-index:9999;
-    }
+    <main id="main">
+      <div class="container">
+        <!-- Header Section -->
+        <header class="header-section">
+          <div class="brand-wrapper">
+            <!-- Logo placeholder -->
+            <!--img
+              src="Apkia-Alif-512X512.png"
+              alt="Apkia Ltd logo"
+              class="brand-logo-img"
+              width="60"
+              height="60"
+              onerror="this.style.display = 'none'"
+            /-->
+            <h1 class="broadcast-gradient">Apkia</h1>
+          </div>
+          <p class="header-subtitle">
+            iOS Accessibility Consultancy and Apps Development Services
+          </p>
+        </header>
 
-    /* Header / Hero */
-    header[role=banner]{
-      background:linear-gradient(135deg,var(--green-500),var(--green-700));
-      color:#fff;
-      padding:clamp(24px,4vw,40px) 20px;
-      border-bottom-left-radius: var(--radius-xl);
-      border-bottom-right-radius: var(--radius-xl);
-      box-shadow: var(--shadow-1);
-    }
-    .container{max-width:var(--maxw);margin:0 auto;padding:0 16px}
-    .brand{
-      display:flex;align-items:center;gap:12px;flex-wrap:wrap;
-    }
-    .brand img{width:84px;height:84px;border-radius:18px;box-shadow:var(--shadow-2);background:#fff}
-    .brand .name{font-size:clamp(22px,2.2vw,28px);font-weight:800;letter-spacing:.2px}
-    .hero{
-      display:grid;gap:14px;margin-top:12px;
-    }
-    .hero h1{
-      margin:8px 0 0 0;
-      font-size:clamp(26px,3.2vw,34px);
-      line-height:1.25;
-      letter-spacing:.3px;
-    }
-    .hero p{margin:8px 0 0 0;color:#f0fdfa;max-width:72ch}
-    .pill-list{margin:12px 0 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
-    .pill{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:.35rem .7rem;border-radius:999px;font-weight:600}
+        <!-- Welcome / Production Architecture Card -->
+        <section class="welcome-card" aria-labelledby="welcome-title">
+          <div class="welcome-header" id="welcome-title">
+            <img
+              src="meta.png"
+              alt="logo"
+              class="brand-logo-img-"
+              width="40"
+              height="40"
+              onerror="this.style.display = 'none'"
+            />
+            <!--svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"
+              />
+            </svg-->
+            <span>Consultancy & Development</span>
+          </div>
+          <p class="welcome-body">
+            Partnering in inclusive Mobile Application development and testing.
+            We provide audits, remediation guidance, and custom development for
+            iOS, watchOS, visionOS, Even Realities, Rokid and Memo Mind Smart Glasses applications and ensure compliance with
+            WCAG, EAA, and ADA standards.
+          </p>
+        </section>
 
-    /* Sections */
-    main{padding:32px 0}
-    section{
-      margin:24px auto;
-      background:#fff;border:1px solid #eef2f1;border-radius:var(--radius-lg);
-      box-shadow:var(--shadow-1);
-    }
-    section > .section-inner{padding:clamp(16px,2.4vw,28px)}
-    h2{color:var(--green-800);font-size:clamp(20px,2.6vw,26px);margin:0 0 8px 0}
-    p{color:var(--ink-700);margin:.4rem 0 1rem}
-    ul{padding-left:1.25rem;margin:.4rem 0 1rem}
-    li{margin:.35rem 0}
+        <!-- Services List (recreating SwiftUI 4 Action Cards look, expanded to 7 options) -->
+        <nav class="cards-list" aria-label="Services Navigation">
+          <!-- A) iOS Accessibility Development -->
+          <a href="#ios-dev" class="menu-card">
+            <div
+              class="icon-wrapper"
+              style="
+                background-color: rgba(255, 59, 48, 0.1);
+                color: var(--ios-red);
+              "
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M16.5 9.4 7.55 4.24a1.79 1.79 0 0 0-2.5 1.5v12.51a1.79 1.79 0 0 0 2.5 1.5l8.95-5.15a1.79 1.79 0 0 0 0-3.1Z"
+                />
+              </svg>
+            </div>
+            <div class="card-details">
+              <h2 class="card-title">iOS Accessibility Development</h2>
+              <p class="card-subtitle">
+                VoiceOver annotations, Dynamic Type scaling, and WCAG/EAA
+                remediation
+              </p>
+            </div>
+            <div class="chevron-right">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </div>
+          </a>
 
-    /* Feature grid for Service sections */
-    .grid{
-      display:grid;
-      grid-template-columns:1fr;
-      gap:16px;
-    }
-    @media (min-width: 820px){
-      .grid{grid-template-columns: 1fr 1fr}
-    }
-    .card{
-      background:var(--green-50);
-      border:1px solid #d9efe7;
-      border-radius:var(--radius-md);
-      padding:16px;
-    }
+          <!-- B) iOS Accessibility QA & Testing -->
+          <a href="#qa-testing" class="menu-card">
+            <div
+              class="icon-wrapper"
+              style="
+                background-color: rgba(52, 199, 89, 0.1);
+                color: var(--ios-green);
+              "
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
+            </div>
+            <div class="card-details">
+              <h2 class="card-title">iOS Accessibility QA & Testing</h2>
+              <p class="card-subtitle">
+                Automated & manual testing of VoiceOver, Switch Control, and
+                color contrast
+              </p>
+            </div>
+            <div class="chevron-right">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </div>
+          </a>
 
-    /* Contact form */
-    form{
-      max-width:720px
-    }
-    label{font-weight:600;color:var(--ink-700);display:block;margin-top:10px}
-    input, textarea{
-      width:100%;padding:12px 14px;margin-top:6px;border-radius:12px;
-      border:1px solid #cfe7de;background:#fff;outline:none;
-      transition:border .15s ease, box-shadow .15s ease;
-      font-size:16px;
-    }
-    input:focus, textarea:focus{border-color:var(--green-500);box-shadow:0 0 0 4px rgba(31,170,134,.16)}
-    button{
-      margin-top:14px;padding:12px 18px;border-radius:999px;border:0;
-      background:var(--green-600);color:#fff;font-weight:700;cursor:pointer;
-      transition:transform .05s ease, box-shadow .2s ease, background .2s ease;
-      box-shadow:0 8px 18px rgba(23,141,111,.28);
-    }
-    button:hover{background:var(--green-700);box-shadow:0 10px 22px rgba(15,94,74,.3)}
-    button:active{transform:translateY(1px)}
-    .form-message{margin-top:10px;font-weight:700}
-    .success{color:#0a7d48}
-    .error{color:#b91c1c}
+          <!-- C) ReplayKit Development Services -->
+          <a href="replaykit-service.html" class="menu-card">
+            <div
+              class="icon-wrapper"
+              style="
+                background-color: rgba(0, 122, 255, 0.1);
+                color: var(--ios-blue);
+              "
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M4 11a9 9 0 0 1 9 9" />
+                <path d="M4 4a16 16 0 0 1 16 16" />
+                <circle cx="5" cy="19" r="1" />
+              </svg>
+            </div>
+            <div class="card-details">
+              <h2 class="card-title">ReplayKit Development</h2>
+              <p class="card-subtitle">
+                In-app screen recording, frame capture, secure enclave
+                encryption & broadcast extension
+              </p>
+            </div>
+            <div class="chevron-right">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </div>
+          </a>
 
-    /* Image section */
-    #image{
-      background:var(--green-100);
-      border:1px dashed #cbe9df;
-    }
-    #image .section-inner{display:flex;justify-content:center}
-    #image img{width:min(980px,100%);height:auto;border-radius:16px;box-shadow:var(--shadow-2)}
+          <!-- D) Smart Glasses Development -->
+          <a href="smart-glasses.html" class="menu-card">
+            <div
+              class="icon-wrapper"
+              style="
+                background-color: rgba(255, 149, 0, 0.1);
+                color: var(--ios-orange);
+              "
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="2" y="7" width="20" height="10" rx="2" ry="2" />
+                <path d="M6 12h.01M18 12h.01M10 12h4" />
+              </svg>
+            </div>
+            <div class="card-details">
+              <h2 class="card-title">Smart Glasses Development</h2>
+              <p class="card-subtitle">
+                Custom App development for Even Realities G2/R1, Rokid, Memo
+                Minds and Apple Vision Pro (visionOS) Glasses
+              </p>
+            </div>
+            <div class="chevron-right">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </div>
+          </a>
 
-    /* Footer */
-    footer{
-      color:#0b3d30;background:linear-gradient(180deg,#fff,var(--green-50));
-      padding:32px 16px;margin-top:24px;border-top:1px solid #e5f3ee;
-    }
-    footer p{margin:0 auto;max-width:var(--maxw)}
+          <!-- E) Bluetooth Low Energy BLE Development -->
+          <a href="ble-development.html" class="menu-card">
+            <div
+              class="icon-wrapper"
+              style="
+                background-color: rgba(90, 200, 250, 0.1);
+                color: var(--ios-teal);
+              "
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m7 7 10 10-5 5V2l5 5L7 17" />
+              </svg>
+            </div>
+            <div class="card-details">
+              <h2 class="card-title">Bluetooth Low Energy (BLE) Development</h2>
+              <p class="card-subtitle">
+                iOS BLE Apps - integration and connected peripherals development
+                services.
+              </p>
+            </div>
+            <div class="chevron-right">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </div>
+          </a>
 
-    /* Accessibility helpers */
-    :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:10px}
-    @media (prefers-reduced-motion: reduce){
-      *{animation:none !important;transition:none !important;scroll-behavior:auto}
-    }
-  </style>
-</head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
+          <!-- F) Apple Vision API Services -->
+          <a href="apple-vision.html" class="menu-card">
+            <div
+              class="icon-wrapper"
+              style="
+                background-color: rgba(88, 86, 214, 0.1);
+                color: var(--ios-indigo);
+              "
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <path d="M8 12a4 4 0 1 0 8 0" />
+              </svg>
+            </div>
+            <div class="card-details">
+              <h2 class="card-title">Vision Development Services</h2>
+              <p class="card-subtitle">
+                Apple Vision API, Custom classifiers, YOLOv3, Apple Foundation
+                Models, and gRPC live streaming App development services.
+              </p>
+            </div>
+            <div class="chevron-right">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </div>
+          </a>
 
-  <!-- Header / Hero -->
-  <header role="banner" aria-label="Apkia accessibility consultancy">
-    <div class="container">
-      <div class="brand" role="img" aria-label="Apkia Ltd logo">
-        <img src="Apkia-Alif-512X512.png" alt="Apkia Ltd logo" width="99" height="99">
-        <span class="name">Apkia</span>
-      </div>
+          <!-- G) Contact & Consultations -->
+          <a href="#contact" class="menu-card">
+            <div
+              class="icon-wrapper"
+              style="
+                background-color: rgba(175, 82, 222, 0.1);
+                color: var(--ios-purple);
+              "
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+                />
+              </svg>
+            </div>
+            <div class="card-details">
+              <h2 class="card-title">Contact & Consultations</h2>
+              <p class="card-subtitle">
+                Get in touch to discuss iOS accessibility or any iOS application
+                development architectures
+              </p>
+            </div>
+            <div class="chevron-right">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </div>
+          </a>
+        </nav>
 
-      <div class="hero">
-        <h1>IT Accessibility Consultancy Services</h1>
-        <p>
-          We can become your partner in inclusive Mobile Application development and testing. We provide auditing for your iOS and visionOS Apps to discover accessibility issues. We audit mobile Apps based on:
-        </p>
-
-        <ul class="pill-list" aria-label="Standards list">
-          <li class="pill">EN 301 549 compliance</li>
-          <li class="pill">WCAG 2.1 – Level AA</li>
-          <li class="pill">EU Directive 2016/2102</li>
-          <li class="pill">AgID accessibility guidelines (Italy)</li>
-          <li class="pill">Ley 11/2023 (Spain)</li>
-          <li class="pill">VPAT/ACR - Revised Section 508, and EN 301 549</li>
-          <li class="pill">Generating a formal VPAT/ACR - Voluntary Product Accessibility Template/Accessibility Conformance Report (covers WCAG, Revised Section 508, and EN 301 549) for Mobile apps (iOS/Android)
-          </li>
-        </ul>
-
-        <p>
-          This auditing can accelerate your user research, design and development stages by making sure it complies with WCAG and EAA standards.
-          The auditing service includes manual and automation accessibility testing (Quality Assurance), remediation guidance and iOS development.
-        </p>
-      </div>
-    </div>
-  </header>
-
-  <main id="main" role="main">
-    <div class="container">
-      <section id="ios-dev" aria-labelledby="ios-dev-title">
-        <div class="section-inner">
+        <!-- Section: iOS Accessibility Development -->
+        <section
+          id="ios-dev"
+          class="detail-section"
+          aria-labelledby="ios-dev-title"
+        >
           <h2 id="ios-dev-title">iOS Accessibility Development Services</h2>
-          <p>We offer development services in building your new (or migrating an existing) iOS & visionOS applications so that they are fully compliant with:</p>
+          <p>
+            We build new, and migrate existing, iOS
+            (Swift/SwiftUI/UIKit/Objective-C/Flutter) applications to be fully
+            compliant with WCAG guidelines including:
+          </p>
 
-          <div class="grid" role="list">
-            <div class="card" role="listitem">
+          <div class="pills-container" aria-label="Regulatory frameworks">
+            <span class="pill-item">WCAG 2.2 AA</span>
+            <span class="pill-item">European Accessibility Act (EAA)</span>
+            <span class="pill-item">Americans with Disabilities Act (ADA)</span>
+            <span class="pill-item">WAI-ARIA compliance</span>
+            <span class="pill-item">EN 301 549 compliance</span>
+            <span class="pill-item">EU Directive 2016/2102</span>
+            <span class="pill-item">AgID accessibility guidelines (Italy)</span>
+            <span class="pill-item">Ley 11/2023 (Spain)</span>
+            <span class="pill-item"
+              >VPAT/ACR - Revised Section 508, and EN 301 549</span
+            >
+            <span class="pill-item"
+              >Generating VPAT/ACR - Voluntary Product Accessibility
+              Template/Accessibility Conformance Report (covers WCAG, Revised
+              Section 508, and EN 301 549) for Mobile apps (iOS/Android)</span
+            >
+          </div>
+
+          <div class="grid-two-columns">
+            <div class="grid-card">
+              <h3>Standard Compliance</h3>
               <ul>
-                <li><strong>WCAG</strong>: Web Content Accessibility Guidelines</li>
+                <li>
+                  <strong>WCAG</strong>: Web Content Accessibility Guidelines
+                </li>
                 <li><strong>EAA</strong>: European Accessibility Act</li>
                 <li><strong>ADA</strong>: Americans with Disabilities Act</li>
-                <li>WIA-ARIA compliance <a href="https://www.w3.org/WAI/standards-guidelines/aria/">(link)</a></li>
-              </ul>
-            </div>
-            <div class="card" role="listitem">
-              <p>
-                As part of this service we will conduct accessibility audits and evaluations of apple-based platforms.
-                From VoiceOver Annotations integration to Large Dynamic Type Font scaling, Eye Tracking Support, Dark Mode support we ensure your apps are compliant to International standards and are usable by everyone.
-                We use real in-house devices and latest tools in Xcode (like Mac Accessibility Inspector) to check for various iOS, iPadOS and visionOS accessibility issues.
-                We create clear, actionable remediation recommendations such as :
-              </p>
-              <ul>
-                <li>Checking Contextual VoiceOver labels for all Views</li>
-                <li>Checking the Contrast Ratio for colours of any UI element/Font are 1:4.5 to cater for legibility for the Low Vision/Colour Blind users</li>
-                <li>Implementing Large Content Viewer for Custom Views</li>
-                <li>Custom Rotors to simplify complex VoiceOver navigation scenarios</li>
-                <li>Snapshot Tests to ensure UI (including Fonts) scales to support Larger Accessibility Sizes</li>
-                <li>all this and many more accessibility features to make sure your Apps adhere to WCAG 2.2 AA and
-                  <a class="text-orange-500 underline" href="https://www.w3.org/WAI/standards-guidelines/aria/">WIA-ARIA</a> compliance
+                <li>
+                  WIA-ARIA compliance
+                  <a
+                    class="link-highlight"
+                    href="https://www.w3.org/WAI/standards-guidelines/aria/"
+                    >W3C Link</a
+                  >
                 </li>
               </ul>
             </div>
+            <div class="grid-card">
+              <h3>Remediation Capabilities</h3>
+              <ul>
+                <li>VoiceOver accessibility labels and hints</li>
+                <li>Contrast ratio verification (minimum 1:4.5)</li>
+                <li>Large Content Viewer for custom controls</li>
+                <li>Custom Rotors for efficient text navigation</li>
+                <li>Snapshot testing for dynamic font sizes</li>
+              </ul>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section id="qa-testing" aria-labelledby="qa-testing-title">
-        <div class="section-inner">
-          <h2 id="qa-testing-title">iOS Accessibility Quality Assurance (QA)/Testing Services</h2>
-          <p>
-            We offer Quality Assurance services by auditing you existing Apps or Codebase to diagnose accessibility issues and suggest improvements in order to improve User Experience (UX).
-            This auditing ensures that your Apps do not exclude the users who have different abilities or interact with their devices in certain different ways.
-            We ensure the content of the Apps is POUR: Perceivable, Operable, Understandable and Robust. We provide in-depth QA services for mobile apps focused on accessibility testing criteria such as :
-          </p>
-          <ul>
-            <li>Conformance with <strong>WCAG 2.2 AA </strong>standards</li>
-            <li>Compliance with <strong>EAA</strong> and <strong>ADA</strong> legal frameworks</li>
-            <li>Automated and manual testing of VoiceOver, Dark Mode, Landscape Mode, Switch Controls and Color contrast</li>
-            <li>Receive actionable audit reports and support through remediation</li>
-            <li>Clear bug reports, test plans and test cases in JIRA, Google sheets or relevant tools</li>
-          </ul>
-          <p>
-            For Auditing we rely on Manual and Automation Testing (covered via Automated UI tests to detect the Accessibility issues).<br />
-            We can also recommend and implement tools like Evinced SDK to discover accessibility issues which are hard to detect using Manual or Automation tests.
-          </p>
-          <p><strong>Accessibility guidelines download</strong><br>
-            <a href="https://github.com/UKHomeOffice/posters/blob/master/accessibility/dos-donts/posters_en-UK/accessibility-posters-set.pdf">
-              https://github.com/UKHomeOffice/posters/blob/master/accessibility/dos-donts/posters_en-UK/accessibility-posters-set.pdf
-            </a>
-          </p>
-        </div>
-      </section>
-
-      <section id="contact" aria-labelledby="contact-title">
-        <div class="section-inner">
-          <h2 id="contact-title">
-            You can reach us at : contact@apkia.co.uk or via phone on : +442045820168
-            or fill out the form below and we will get in touch with you:
+        <!-- Section: iOS Accessibility QA & Testing -->
+        <section
+          id="qa-testing"
+          class="detail-section"
+          aria-labelledby="qa-testing-title"
+        >
+          <h2 id="qa-testing-title">
+            iOS Accessibility Quality Assurance (QA) / Testing
           </h2>
-          <form action="https://formspree.io/f/xvgaekwj" method="POST" aria-label="Contact Form" id="contact-form" novalidate>
-            <label for="name">Name</label>
-            <input type="text" name="name" id="name" autocomplete="name" required aria-required="true">
+          <p>
+            We offer Quality Assurance services by auditing you existing Apps or
+            Codebase to diagnose accessibility issues and suggest improvements
+            in order to improve User Experience (UX). This auditing ensures that
+            your Apps do not exclude the users who have different abilities or
+            interact with their devices in certain different ways. We ensure the
+            content of the Apps is POUR: Perceivable, Operable, Understandable
+            and Robust. We provide in-depth QA services for mobile apps focused
+            on accessibility testing criteria such as :
+          </p>
 
-            <label for="email">Email</label>
-            <input type="email" name="email" id="email" autocomplete="email" required aria-required="true">
+          <div class="pills-container" aria-label="Testing processes">
+            <span class="pill-item">Manual & Automated Audits</span>
+            <span class="pill-item">Accessibility UI Testing</span>
+            <span class="pill-item">Unit Testing</span>
+            <span class="pill-item">UI Testing</span>
+          </div>
+          <div class="grid-card">
+            <ul>
+              <li>Conformance with <strong>WCAG 2.2 AA </strong>standards</li>
+              <li>
+                Compliance with <strong>EAA</strong> and
+                <strong>ADA</strong> legal frameworks
+              </li>
+              <li>
+                Automated and manual testing of VoiceOver, Dark Mode, Landscape
+                Mode, Switch Controls and Color contrast
+              </li>
+              <li>
+                Receive actionable audit reports and support through remediation
+              </li>
+              <li>
+                Clear bug reports, test plans and test cases in JIRA, Google
+                sheets or relevant tools
+              </li>
+            </ul>
+          </div>
+          <p>
+            For Auditing we rely on Manual and Automation Testing (covered via
+            Automated UI tests to detect the Accessibility issues).<br />
+            We can also recommend and implement tools like Evinced SDK to
+            discover accessibility issues which are hard to detect using Manual
+            or Automation tests.
+          </p>
+          <p>
+            <strong>Accessibility guidelines resource:</strong><br />
+            <a
+              class="link-highlight"
+              href="https://github.com/UKHomeOffice/posters/blob/master/accessibility/dos-donts/posters_en-UK/accessibility-posters-set.pdf"
+              >UK Home Office Accessibility Posters</a
+            >
+          </p>
+        </section>
 
-            <label for="message">Message</label>
-            <textarea name="message" id="message" rows="6" required aria-required="true"></textarea>
+        <!-- Section: Contact -->
+        <section
+          id="contact"
+          class="detail-section"
+          aria-labelledby="contact-title"
+        >
+          <h2 id="contact-title">Contact Us</h2>
+          <p>
+            Email:
+            <a class="link-highlight" href="mailto:contact@apkia.co.uk"
+              >contact@apkia.co.uk</a
+            >
+            | Phone: +44 204 582 0168
+          </p>
 
-            <button type="submit" aria-label="Send message to Apkia">Send Message</button>
-            <p id="form-status" class="form-message" role="status" aria-live="polite"></p>
+          <form
+            action="https://formspree.io/f/xvgaekwj"
+            method="POST"
+            id="contact-form"
+            novalidate
+          >
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input
+                type="text"
+                name="name"
+                id="name"
+                autocomplete="name"
+                required
+                aria-required="true"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input
+                type="email"
+                name="email"
+                id="email"
+                autocomplete="email"
+                required
+                aria-required="true"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea
+                name="message"
+                id="message"
+                rows="5"
+                required
+                aria-required="true"
+              ></textarea>
+            </div>
+
+            <button type="submit">Send Message</button>
+            <p
+              id="form-status"
+              class="form-status"
+              role="status"
+              aria-live="polite"
+            ></p>
           </form>
+        </section>
+
+        <!-- Visual Showcase -->
+        <div class="image-showcase">
+          <img
+            src="hero.png"
+            alt="Illustration detailing accessibility and design"
+            loading="lazy"
+            onerror="this.style.display = 'none'"
+          />
         </div>
-      </section>
 
-      <section id="image" aria-labelledby="style-image">
-        <div class="section-inner">
-          <img src="hero.png" alt="Abstract light green illustration" loading="lazy">
-        </div>
-      </section>
-    </div>
-  </main>
+        <!-- Footer -->
+        <footer>
+          <p>
+            &copy; 2020-2026 Apkia Ltd UK - Accessibility & Digital Consultancy
+            Services - Croydon, London.
+          </p>
+          <p>20-22, Wenlock Road, London N1 7GU, England. GB.</p>
+        </footer>
+      </div>
+    </main>
 
-  <footer role="contentinfo">
-    <p>
-      &copy; 2025 Apkia Ltd - An Accessibility Consultancy Services. All rights reserved.<br>
-      20-22, WENLOCK ROAD, LONDON N1 7GU, England. GB.
-    </p>
-  </footer>
+    <script>
+      const form = document.getElementById("contact-form");
+      const status = document.getElementById("form-status");
 
-  <script>
-    const form = document.getElementById('contact-form');
-    const status = document.getElementById('form-status');
+      async function handleSubmit(event) {
+        event.preventDefault();
+        status.textContent = "";
+        status.className = "form-status";
 
-    async function handleSubmit(event) {
-      event.preventDefault();
-      const data = new FormData(form);
-      const response = await fetch(form.action, {
-        method: form.method,
-        body: data,
-        headers: { 'Accept': 'application/json' }
-      });
-      if (response.ok) {
-        status.textContent = 'Thanks for your message! We will get back to you soon.';
-        status.className = 'form-message success';
-        form.reset();
-      } else {
-        status.textContent = 'Oops! Something went wrong. Please try again later.';
-        status.className = 'form-message error';
+        if (!form.checkValidity()) {
+          status.textContent = "Please fill out all fields correctly.";
+          status.className = "form-status error-message";
+          return;
+        }
+
+        const data = new FormData(form);
+        try {
+          const response = await fetch(form.action, {
+            method: form.method,
+            body: data,
+            headers: { Accept: "application/json" },
+          });
+          if (response.ok) {
+            status.textContent =
+              "Thanks for your message! We will get back to you soon.";
+            status.className = "form-status success-message";
+            form.reset();
+          } else {
+            status.textContent =
+              "Oops! Something went wrong. Please try again later.";
+            status.className = "form-status error-message";
+          }
+        } catch (err) {
+          status.textContent = "Network error. Please try again later.";
+          status.className = "form-status error-message";
+        }
       }
-    }
-    form.addEventListener('submit', handleSubmit);
-  </script>
-</body>
+      form.addEventListener("submit", handleSubmit);
+    </script>
+  </body>
 </html>
