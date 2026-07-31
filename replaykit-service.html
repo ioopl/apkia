@@ -39,7 +39,7 @@
           </div>
           <div class="card-details">
             <h2 class="card-title">In-App Screen Recording</h2>
-            <p class="card-subtitle">Direct screen capture using RPScreenRecorder. Seamless integration with iOS native video editor controller (RPPreviewViewController) to let users view, trim, and share recordings instantly.</p>
+            <p class="card-subtitle">In-App Screen Recording is designed to produce a local, fully finished MP4 video file. Direct screen capture using RPScreenRecorder. Seamless integration with iOS native video editor controller (RPPreviewViewController) to let users view, trim, and share recordings instantly.</p>
           </div>
         </div>
 
@@ -53,7 +53,7 @@
           </div>
           <div class="card-details">
             <h2 class="card-title">In-App Raw Frame Capture</h2>
-            <p class="card-subtitle">Intercept raw CMSampleBufferRef video and audio frames in real time. Ideal for processing frames, applying real-time filters, or encrypting them using CryptoKit AES-GCM prior to transmission.</p>
+            <p class="card-subtitle">Capture raw screen buffers and encrypt them in real time using CryptoKit AES-GCM. Custom Low-Latency Live Streaming. Remote Assistance & Screen Sharing. Real-time Video Processing. Intercept raw CMSampleBufferRef video and audio frames in real time. Ideal for processing frames, applying real-time filters, or encrypting them using CryptoKit AES-GCM prior to transmission.</p>
           </div>
         </div>
 
@@ -66,7 +66,7 @@
             </div>
           <div class="card-details">
             <h2 class="card-title">System-Wide Screen Broadcasting</h2>
-            <p class="card-subtitle">Set up RPSystemBroadcastPickerView to launch screen-sharing system-wide. Designed with strict 50MB extension limit memory optimization to avoid iOS OS-level terminations during active streaming.</p>
+            <p class="card-subtitle">Using RPSystemBroadcastPickerView to launch screen-sharing system-wide. Designed with strict 50MB extension limit memory optimization to avoid iOS OS-level terminations during active streaming. When we trigger RPSystemBroadcastPickerView, iOS hands off the recording process to an out-of-process system service. The Broadcast Upload Extension is designed for live streaming and cross-app background capture. Note:  the Broadcast Extension runs as a separate binary target, the main app authenticates the user (e.g., getting a JWT token or stream key), it saves this key/token into NSUserDefaults (with App Groups) or Keychain (Shared Access Group)</p>
           </div>
         </div>
 
