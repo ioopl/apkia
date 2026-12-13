@@ -6,16 +6,33 @@
   <meta http-equiv="X-UA-Compatible" content="ie=edge">
   <title>ReplayKit Development Services - Apkia</title>
   <link rel="stylesheet" href="style.css">
+  <script src="nav.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <header class="site-header" id="site-header">
+    <noscript>
+      <div class="header-inner">
+        <a class="site-logo" href="index.html">
+          <span class="site-logo-text">Apkia</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <a href="principles/">Principles</a>
+          <a href="about/">About Us</a>
+          <a href="team/">Team</a>
+        </nav>
+      </div>
+    </noscript>
+  </header>
+
   <main id="main">
     <div class="container">
       <!-- Nav Bar -->
-      <nav class="nav-bar">
+      <nav class="nav-bar" aria-label="Back navigation">
         <a href="index.html" class="nav-back">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="m15 18-6-6 6-6"/>
           </svg>
           <span>Back</span>
@@ -23,10 +40,10 @@
       </nav>
 
       <!-- Header Section -->
-      <header class="header-section">
+      <div class="header-section">
         <h1 class="broadcast-gradient">ReplayKit Development</h1>
         <p class="header-subtitle">High-security, low-latency screen recording and broadcasting solutions for iOS & iPadOS.</p>
-      </header>
+      </div>
 
       <!-- Feature Details Cards -->
       <div class="cards-list">
@@ -79,7 +96,7 @@
           </div>
           <div class="card-details">
             <h2 class="card-title">Rolling Clips Buffer</h2>
-            <p class="card-subtitle">Keep an efficient, in-memory circular queue of frame buffers to export the last 15-30 seconds of gameplay or app use without writing massive temporary files to disk.</p>
+            <p class="card-subtitle">Record a rolling buffer of your In-App Screen Recording (A) and export the last 15 seconds as a video file. Keep an efficient, in-memory circular queue of frame buffers to export the last 15-30 seconds of gameplay or app use without writing massive temporary files to disk.</p>
           </div>
         </div>
       </div>

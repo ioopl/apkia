@@ -6,16 +6,33 @@
   <meta http-equiv="X-UA-Compatible" content="ie=edge">
   <title>Smart Glasses Development Services - Apkia</title>
   <link rel="stylesheet" href="style.css">
+  <script src="nav.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <header class="site-header" id="site-header">
+    <noscript>
+      <div class="header-inner">
+        <a class="site-logo" href="index.html">
+          <span class="site-logo-text">Apkia</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <a href="principles/">Principles</a>
+          <a href="about/">About Us</a>
+          <a href="team/">Team</a>
+        </nav>
+      </div>
+    </noscript>
+  </header>
+
   <main id="main">
     <div class="container">
       <!-- Nav Bar -->
-      <nav class="nav-bar">
+      <nav class="nav-bar" aria-label="Back navigation">
         <a href="index.html" class="nav-back">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="m15 18-6-6 6-6"/>
           </svg>
           <span>Back</span>
@@ -23,10 +40,10 @@
       </nav>
 
       <!-- Header Section -->
-      <header class="header-section">
+      <div class="header-section">
         <h1 class="broadcast-gradient" style="background: linear-gradient(135deg, var(--ios-orange), var(--ios-red)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Smart Glasses Development</h1>
         <p class="header-subtitle">Cutting-edge spatial computing and AR glasses integration services.</p>
-      </header>
+      </div>
 
       <!-- Feature Details Cards -->
       <div class="cards-list">

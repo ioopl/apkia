@@ -23,14 +23,31 @@
     <link rel="manifest" href="/site.webmanifest">
 
     <link rel="stylesheet" href="style.css" />
+    <script src="nav.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
+    <header class="site-header" id="site-header">
+      <noscript>
+        <div class="header-inner">
+          <a class="site-logo" href="index.html">
+            <span class="site-logo-text">Apkia</span>
+          </a>
+          <nav class="site-nav" aria-label="Primary">
+            <a href="index.html" aria-current="page">Home</a>
+            <a href="principles/">Principles</a>
+            <a href="about/">About Us</a>
+            <a href="team/">Team</a>
+          </nav>
+        </div>
+      </noscript>
+    </header>
+
     <main id="main">
       <div class="container">
         <!-- Header Section -->
-        <header class="header-section">
+        <div class="header-section">
           <div class="brand-wrapper">
             <!-- Logo placeholder -->
             <!--img
@@ -46,7 +63,7 @@
           <p class="header-subtitle">
             iOS Accessibility Consultancy and Apps Development Services
           </p>
-        </header>
+        </div>
 
         <!-- Welcome / Production Architecture Card -->
         <section class="welcome-card" aria-labelledby="welcome-title">
