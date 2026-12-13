@@ -13,7 +13,7 @@
 const BRAND_CONFIG = {
   name: "Apkia",
   path: "index.html",
-  logo: "meta.png",
+  logo: "apkia_logo.png",
 };
 
 const MENU_SECTIONS = [

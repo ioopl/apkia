@@ -6,11 +6,12 @@
   --tertiary-system-background: #f9f9fb;
   --header-bg: rgba(242, 242, 247, 0.82);
   --popover-bg: rgba(255, 255, 255, 0.94);
-  --popover-shadow: 0 16px 40px rgba(0, 0, 0, 0.14), 0 2px 8px rgba(0, 0, 0, 0.06);
+  --popover-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.14), 0 2px 8px rgba(0, 0, 0, 0.06);
   --label: #000000;
-  --secondary-label: #3c3c4399;
-  --tertiary-label: #3c3c434d;
-  
+  --secondary-label: #48484f;
+  --tertiary-label: #63636a;
+
   --ios-blue: #007aff;
   --ios-blue-rgb: 0, 122, 255;
   --ios-purple: #af52de;
@@ -19,10 +20,11 @@
   --ios-orange: #ff9500;
   --ios-teal: #5ac8fa;
   --ios-indigo: #5856d6;
-  
+  --brand-gradient: linear-gradient(135deg, #020203 15%, #fa0303 100%);
+
   --separator: #c6c6c8;
   --card-shadow: 0 4px 16px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
-  
+
   --radius-lg: 16px;
   --radius-md: 12px;
   --max-w: 680px;
@@ -37,11 +39,12 @@
     --tertiary-system-background: #2c2c2e;
     --header-bg: rgba(18, 18, 20, 0.82);
     --popover-bg: rgba(28, 28, 30, 0.94);
-    --popover-shadow: 0 20px 48px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
+    --popover-shadow:
+      0 20px 48px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
     --label: #ffffff;
-    --secondary-label: #ebebf599;
-    --tertiary-label: #ebebf54d;
-    
+    --secondary-label: #d1d1d6;
+    --tertiary-label: #9898a0;
+
     --ios-blue: #0a84ff;
     --ios-blue-rgb: 10, 132, 255;
     --ios-purple: #bf5af2;
@@ -50,7 +53,13 @@
     --ios-orange: #ff9f0a;
     --ios-teal: #64d2ff;
     --ios-indigo: #5e5ce6;
-    
+    --brand-gradient: linear-gradient(
+      135deg,
+      #e5e5ea 10%,
+      #ff3b30 55%,
+      #fa0303 100%
+    );
+
     --separator: #38383a;
     --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
   }
@@ -68,7 +77,9 @@ html {
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
   background-color: var(--system-background);
   color: var(--label);
   line-height: 1.5;
@@ -97,7 +108,7 @@ body {
   border-radius: var(--radius-md);
   z-index: 9999;
   text-decoration: none;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
 }
 
 /* Container */
@@ -145,12 +156,14 @@ body {
   font-size: 34px;
   font-weight: 800;
   letter-spacing: -0.5px;
-  background: linear-gradient(135deg, #007aff, #af52de);
+  background: var(--brand-gradient);
+  background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   display: inline-block;
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", sans-serif;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", sans-serif;
 }
 
 .brand-wrapper {
@@ -164,7 +177,7 @@ body {
   height: 60px;
   border-radius: 14px;
   object-fit: cover;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .header-subtitle {
@@ -176,21 +189,27 @@ body {
 
 /* Welcome Card (Production Architecture) */
 .welcome-card {
-  background-color: rgba(var(--ios-blue-rgb), 0.08);
+  background-color: #eef4ff;
   border-radius: var(--radius-lg);
-  padding: 16px;
+  padding: 18px 20px;
   margin-bottom: 24px;
-  border: 1px solid rgba(var(--ios-blue-rgb), 0.12);
+  border: 1px solid rgba(var(--ios-blue-rgb), 0.24);
+  box-shadow: var(--card-shadow);
 }
 
 .welcome-header {
   display: flex;
   align-items: center;
-  gap: 8px;
-  color: var(--ios-blue);
+  gap: 10px;
+  color: var(--nav-active-text);
   font-size: 17px;
-  font-weight: 600;
-  margin-bottom: 6px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.welcome-header img {
+  border-radius: 8px;
+  flex: none;
 }
 
 .welcome-header svg {
@@ -200,10 +219,24 @@ body {
 }
 
 .welcome-body {
-  font-size: 13px;
-  color: var(--secondary-label);
+  font-size: 15px;
+  color: var(--label);
   margin: 0;
-  line-height: 1.4;
+  line-height: 1.5;
+}
+
+@media (prefers-color-scheme: dark) {
+  .welcome-card {
+    background-color: rgba(var(--ios-blue-rgb), 0.14);
+    border-color: rgba(var(--ios-blue-rgb), 0.3);
+  }
+
+  .welcome-header img,
+  .site-logo-mark {
+    background-color: rgba(255, 255, 255, 0.94);
+    padding: 3px;
+    border-radius: 9px;
+  }
 }
 
 /* Cards Section - SwiftUI rounded list look */
@@ -223,7 +256,9 @@ body {
   padding: 16px;
   text-decoration: none;
   box-shadow: var(--card-shadow);
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.15s ease;
+  transition:
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.15s ease;
   border: 1px solid transparent;
 }
 
@@ -386,7 +421,8 @@ label {
   color: var(--label);
 }
 
-input, textarea {
+input,
+textarea {
   width: 100%;
   font-family: inherit;
   font-size: 16px;
@@ -396,10 +432,13 @@ input, textarea {
   background-color: var(--tertiary-system-background);
   color: var(--label);
   outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
-input:focus, textarea:focus {
+input:focus,
+textarea:focus {
   border-color: var(--ios-blue);
   box-shadow: 0 0 0 3px rgba(var(--ios-blue-rgb), 0.25);
 }
@@ -415,7 +454,9 @@ form button,
   border-radius: 999px;
   cursor: pointer;
   width: 100%;
-  transition: opacity 0.2s ease, transform 0.1s ease;
+  transition:
+    opacity 0.2s ease,
+    transform 0.1s ease;
   box-shadow: 0 4px 12px rgba(var(--ios-blue-rgb), 0.3);
 }
 
@@ -482,7 +523,6 @@ footer {
     scroll-behavior: auto !important;
   }
 }
-
 
 /* =========================================================================
    Site Header & Top-Right Responsive Menu Bar
@@ -554,10 +594,12 @@ footer {
   font-size: 21px;
   font-weight: 800;
   letter-spacing: -0.4px;
-  background: linear-gradient(135deg, var(--ios-blue), var(--ios-purple));
+  background: var(--brand-gradient);
+  background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", sans-serif;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", sans-serif;
 }
 
 .site-nav {
@@ -586,7 +628,9 @@ footer {
   font-weight: 600;
   cursor: pointer;
   box-shadow: var(--card-shadow);
-  transition: background-color 0.15s ease, transform 0.12s ease;
+  transition:
+    background-color 0.15s ease,
+    transform 0.12s ease;
 }
 
 .menu-button:hover {
@@ -654,7 +698,9 @@ footer {
   text-decoration: none;
   text-align: start;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .site-menu a:hover,
@@ -815,14 +861,16 @@ footer {
   }
 
   .site-header:not(.is-wide) .site-menu:is(:popover-open, .\:popover-open),
-  .site-header.is-wide .dropdown-list[popover]:is(:popover-open, .\:popover-open) {
+  .site-header.is-wide
+    .dropdown-list[popover]:is(:popover-open, .\:popover-open) {
     opacity: 1;
     translate: 0 0;
   }
 
   @starting-style {
     .site-header:not(.is-wide) .site-menu:is(:popover-open, .\:popover-open),
-    .site-header.is-wide .dropdown-list[popover]:is(:popover-open, .\:popover-open) {
+    .site-header.is-wide
+      .dropdown-list[popover]:is(:popover-open, .\:popover-open) {
       opacity: 0;
       translate: 0 -6px;
     }
@@ -861,6 +909,12 @@ footer {
     background: none;
     -webkit-text-fill-color: LinkText;
     color: LinkText;
+  }
+
+  .broadcast-gradient {
+    background: none;
+    -webkit-text-fill-color: CanvasText;
+    color: CanvasText;
   }
 }
 
