@@ -21,12 +21,12 @@ const MENU_SECTIONS = [
   {
     label: "Services",
     children: [
-      { label: "iOS Accessibility", path: "index.html#ios-dev" },
-      { label: "Accessibility QA", path: "index.html#qa-testing" },
-      { label: "ReplayKit Development", path: "replaykit-service.html" },
-      { label: "Smart Glasses", path: "smart-glasses.html" },
-      { label: "BLE Development", path: "ble-development.html" },
-      { label: "Apple Vision API", path: "apple-vision.html" },
+      { label: "Accessibility Development (iOS)", path: "index.html#ios-dev" },
+      { label: "Accessibility QA (iOS)", path: "index.html#qa-testing" },
+      { label: "ReplayKit Development (iOS)", path: "replaykit-service.html" },
+      { label: "Smart Glasses (iOS + Web)", path: "smart-glasses.html" },
+      { label: "Bluetooth (BLE) Development (iOS)", path: "ble-development.html" },
+      { label: "Apple Vision Pro Apps (iOS/AR/VR)", path: "apple-vision.html" },
     ],
   },
   { label: "Principles", path: "principles/" },
@@ -41,14 +41,14 @@ const MENU_SECTIONS = [
   // Feature-detect native Popover API; load polyfill only when missing.
   if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
     import("https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js").catch(
-      () => {}
+      () => {},
     );
   }
 
   const scriptEl = document.currentScript;
   const BASE_URL = new URL(
     ".",
-    (scriptEl && scriptEl.src) || window.location.href
+    (scriptEl && scriptEl.src) || window.location.href,
   );
 
   function resolveUrl(path) {
@@ -56,9 +56,7 @@ const MENU_SECTIONS = [
   }
 
   function normalizePathname(pathname) {
-    return pathname
-      .replace(/\/index\.html$/i, "/")
-      .replace(/\/+$/, "/");
+    return pathname.replace(/\/index\.html$/i, "/").replace(/\/+$/, "/");
   }
 
   function isCurrentPage(url) {
@@ -84,7 +82,7 @@ const MENU_SECTIONS = [
     for (const d of paths) {
       const path = document.createElementNS(
         "http://www.w3.org/2000/svg",
-        "path"
+        "path",
       );
       path.setAttribute("d", d);
       svg.appendChild(path);
@@ -225,7 +223,10 @@ const MENU_SECTIONS = [
     if (!header) return;
 
     const { inner, menuBtn, menuList, submenus } = buildHeader(header);
-    const supportsAnchorPositioning = CSS.supports("position-area", "block-end");
+    const supportsAnchorPositioning = CSS.supports(
+      "position-area",
+      "block-end",
+    );
     const canHover = window.matchMedia("(hover: hover)");
 
     let isWide = false;
@@ -284,7 +285,8 @@ const MENU_SECTIONS = [
       });
 
       li.addEventListener("pointerenter", (event) => {
-        if (!isWide || !canHover.matches || event.pointerType === "touch") return;
+        if (!isWide || !canHover.matches || event.pointerType === "touch")
+          return;
         if (!subList.matches(":popover-open")) {
           hoverPreview = true;
           try {
